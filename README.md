@@ -1,45 +1,49 @@
-# Cross-Asset OTC Derivatives & Structured Products Valuation
+# OTC Derivatives & Structured Products Pricing
 
 **Cyprien Yek-Hong NGO — Université Paris-Saclay / ENSIIE**
 
-## [Launch the interactive valuation dashboard ↗](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/)
+## [Open the research dashboard →](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/)
 
-Start with the recruiter-facing overview, then explore six instruments with interactive market and contract inputs, live pricing, payoff and risk charts, Monte Carlo convergence, and a hypothetical reference-mark reconciliation. The dashboard progresses from discounting and stochastic calculus to numerical controls and valuation review. Browser calculations use a separate JavaScript implementation and random generator. The archived Python study uses 200,000 autocall paths per run.
+[Interactive pricing laboratory](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/market_lab.html) · [Python implementation](market_study.py) · [Market snapshot](market_inputs.json) · [Pricing results](market_results.csv)
 
-[Python pricing engine](valuation.py) · [Archived numerical report](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/python_report.html) · [Valuation results](valuation_results.csv)
+Independent cross-asset pricing study anchored to a fixed public market snapshot (31 December 2025). The objective is to transform contract cash flows and observable inputs into model valuations, benchmark numerical methods, quantify risk and explain hypothetical valuation discrepancies.
 
-A reproducible Python research project focused on independent valuation, numerical benchmarking and market-input sensitivity. All market inputs are illustrative assumptions; no vendor or live market data is included.
+### At a glance
 
-## Run
+| Result | Value |
+|---|---:|
+| Instruments priced in Python | 9 |
+| Autocall PV / USD 100 par | 96.9899 |
+| 95% Monte Carlo confidence interval | [96.9289, 97.0510] |
+| Autocall paths per run | 200,000 |
+| Numerical controls | 8/8 passed |
+
+### Instruments
+
+- SPX equity call and EURUSD call — Black–Scholes and Garman–Kohlhagen; analytical vs Monte Carlo.
+- Payer IRS and payer swaption — bootstrapped Treasury proxy curve, discounted cash flows, Black-76 under the annuity measure.
+- CDS and credit-linked note — reduced-form default intensity, survival-weighted cash flows, grid diagnostics.
+- Equity TRS — simplified single-payment, fixed-financing contract.
+- Capped/floored floating-rate note — Black-76 caplet/floorlet decomposition.
+- Worst-of autocall — correlated risk-neutral GBM, Cholesky, pathwise early redemption and barrier, antithetic Monte Carlo, per-asset spot/volatility and correlation bumps.
+
+### Market data and limitations
+
+Public observations: S&P 500, Nasdaq-100, VIX/VXN, EURUSD, US Treasury par yields and ICE BofA US Corporate index OAS. Source links and exact dates are in [market_inputs.json](market_inputs.json). Historical correlation and realized volatility use 22 aligned daily log returns, 28 November–31 December 2025. The snapshot is historical, not live.
+
+Important: VIX/VXN are 30-day implied volatility indices used as flat-vol proxies, not three-year option quotes. Treasury yields are not SOFR/OIS swap quotes. Bond-index OAS is not a CDS quote. Dividends, EUR rate, swaption/caplet volatility, recovery and contracts are assumptions. No actual issuer marks, full implied-vol surfaces or reference-name CDS curves are used. These are illustrative model estimates anchored to observed inputs, not accounting fair values. No claim of independent production validation.
+
+### Run locally
 
 ```bash
-python -m pip install -r requirements.txt
-python valuation.py
+pip install -r requirements.txt
+python market_study.py
 ```
 
-Open `index.html` in a browser. The script regenerates the separate `python_report.html` and the valuation results, sensitivity matrix and zero curve as CSV files; it leaves the interactive `index.html` and `dashboard.js` intact. Fixed random seeds make the experiment reproducible. The script fails if any of the five numerical checks fails.
+This regenerates `market_results.csv`, `autocall_risk.csv` and `market_controls.json` using fixed seeds. The browser laboratory uses a separate JavaScript engine with six interactive products and fewer paths; its equity option is normalized to 100. The original illustrative study is archived in `valuation.py` and `python_report.html`.
 
-## Instruments and methods
+### Numerical verification
 
-| Instrument | Primary method | Cross-check |
-|---|---|---|
-| Equity call, 1Y | Black–Scholes with dividends | Antithetic Monte Carlo |
-| FX call, 1Y | Garman–Kohlhagen | Antithetic Monte Carlo |
-| Payer IRS, 5Y, 1m notional | Single-curve discounting | Forward cash-flow valuation |
-| Payer swaption, 1Y × 5Y, 1m notional | Black-76 | Antithetic lognormal forward simulation |
-| Protection buyer CDS, 5Y, 1m notional | Simplified flat-hazard cash flows | Quarterly versus finer-grid discretisation |
-| Worst-of autocall, 3Y, par 100 | Correlated two-asset risk-neutral GBM | Independent Monte Carlo seed (same model) |
+Three analytical/MC checks, two-seed autocall comparison (same model), IRS cash-flow identity, put-call parity, autocall event mass and repricing of synthetic par bonds. CDS/CLN grid comparison is a diagnostic, not a pass/fail test. TRS and capped/floored note have no independent comparator. See `market_controls.json`.
 
-## Validation and controls
-
-Analytical/Monte Carlo comparisons report PV differences, standard errors based on antithetic pair averages, and z-scores. For the autocall, the combined standard error covers both independent runs. The IRS comparison checks algebraically equivalent cash-flow formulations. The CDS comparison is a grid sensitivity rather than a separate market valuation. Tests use a 3.5-standard-error tolerance on stochastic estimates and a 1e-8 absolute tolerance on the IRS. These are implementation checks, not production model validation.
-
-Market shocks: parallel zero-rate +1 bp, first equity spot +1%, all modeled volatilities +1 percentage point (including swaption and FX), credit spread +10 bp, correlation +10 percentage points, FX spot +1%. Common random numbers isolate scenario impacts. Reported changes are finite shocks, not normalized Greeks. Units are explicitly identified; values across rows should not be aggregated.
-
-## Autocall payoff
-
-Two equities start at reference levels of 100. At each annual observation, the note is called if both equities are at or above their initial reference levels, returning 100 plus 8 times the observation year. If never called, maturity redemption is 100 when the worst performer is at or above 65% of its reference level, otherwise 100 times the worst performance ratio. No coupon is paid on a non-called path. Rates follow a deterministic illustrative discount curve; dividends are 1.5% for both equities. Correlation is 45%. The primary run uses 100,000 independent Gaussian path vectors plus antithetic counterparts (200,000 paths); a second seed provides a reproducibility check. The event probabilities are risk-neutral model quantities, not real-world forecasts.
-
-## Scope and next steps
-
-No observed quotes, actual term sheets, calibrated volatility surface or credit curve, OIS/forward curve separation, bid/ask, CVA/FVA, accrual on CDS default, or stochastic volatility. The credit hazard approximation is spread/(1-recovery). A production extension would ingest timestamped market data and instrument terms; bootstrap curves and calibrate volatility models; add multi-curve discounting, independent model implementations, and a documented valuation discrepancy workflow. No claim of production readiness or vendor-price validation is made.
+Presentation inspired by the concise case-study format of [William Cheymol's finance portfolio](https://williamcheymol.github.io/pages/finance.html). This repository's pricing models, implementation and research layout are distinct; no third-party source code is copied.
