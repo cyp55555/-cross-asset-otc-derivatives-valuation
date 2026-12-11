@@ -4,6 +4,8 @@
 
 ## [Open the research dashboard →](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/)
 
+**Guided reading:** [01 Market data & sources](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/market_data.html) · [02 Mathematical pricing course](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/pricing_course.html) · [03 Interactive pricer](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/market_lab.html) · [04 Results & controls](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/results.html)
+
 [Interactive pricing laboratory](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/market_lab.html) · [Python implementation](market_study.py) · [Market snapshot](market_inputs.json) · [Pricing results](market_results.csv)
 
 Independent cross-asset pricing study anchored to a fixed public market snapshot (31 December 2025). The objective is to transform contract cash flows and observable inputs into model valuations, benchmark numerical methods, quantify risk and explain hypothetical valuation discrepancies.
