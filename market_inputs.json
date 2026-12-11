@@ -1,0 +1,57 @@
+{
+  "as_of": "2025-12-31",
+  "history_start": "2025-11-28",
+  "return_count": 22,
+  "sp500": 6845.5,
+  "nasdaq100": 25249.85,
+  "vix_pct": 14.95,
+  "vxn_pct": 19.56,
+  "eurusd": 1.1736,
+  "sp500_realized_vol": 0.08833709720629336,
+  "nasdaq_realized_vol": 0.13282235394036232,
+  "fx_realized_vol": 0.0437452859700175,
+  "correlation": 0.9113882359412502,
+  "treasury_tenors": [
+    0.5,
+    1,
+    2,
+    3,
+    5,
+    7,
+    10
+  ],
+  "treasury_par_yields_pct": [
+    3.59,
+    3.48,
+    3.47,
+    3.55,
+    3.73,
+    3.94,
+    4.18
+  ],
+  "credit_oas_bp": 79,
+  "assumptions": {
+    "equity_dividend_yields_pct": [
+      1.5,
+      0.7
+    ],
+    "foreign_rate_pct": 2,
+    "swaption_vol_pct": 20,
+    "recovery_pct": 40,
+    "cds_coupon_bp": 100,
+    "autocall_coupon_pct": 8,
+    "autocall_barrier_pct": 65,
+    "autocall_trigger_pct": 100,
+    "autocall_years": 3
+  },
+  "sources": {
+    "sp500": "https://fred.stlouisfed.org/series/SP500",
+    "nasdaq100": "https://fred.stlouisfed.org/series/NASDAQ100",
+    "vix": "https://fred.stlouisfed.org/series/VIXCLS",
+    "vxn": "https://fred.stlouisfed.org/series/VXNCLS",
+    "fx": "https://fred.stlouisfed.org/series/DEXUSEU",
+    "curve": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=202512&type=daily_treasury_yield_curve",
+    "credit": "https://fred.stlouisfed.org/series/BAMLC0A0CM"
+  },
+  "notes": "Fixed historical case; source values observed, historical correlation/FX realized vol estimated from 22 aligned log returns, not risk-neutral calibration. VIX/VXN are 30-day implied volatility indices used as flat-vol proxies, not 1Y/3Y implied quotes. Treasury par rates are proxies for swap discount inputs; bootstrap semiannual par yields in a simplified single-curve setting. Corporate bond index OAS is a credit scenario proxy, not a CDS quote. FX foreign rate, dividends, swaption volatility, recovery and contracts are assumptions."
+}
