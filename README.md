@@ -1,5 +1,13 @@
 # Cross-Asset OTC Derivatives & Structured Products Valuation
 
+**Cyprien Yek-Hong NGO — Université Paris-Saclay / ENSIIE**
+
+## [Launch the interactive valuation dashboard ↗](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/)
+
+Start with the recruiter-facing overview, then explore six instruments with interactive market and contract inputs, live pricing, payoff and risk charts, Monte Carlo convergence, and a hypothetical reference-mark reconciliation. The dashboard progresses from discounting and stochastic calculus to numerical controls and valuation review. Browser calculations use a separate JavaScript implementation and random generator. The archived Python study uses 200,000 autocall paths per run.
+
+[Python pricing engine](valuation.py) · [Archived numerical report](https://cyp55555.github.io/-cross-asset-otc-derivatives-valuation/python_report.html) · [Valuation results](valuation_results.csv)
+
 A reproducible Python research project focused on independent valuation, numerical benchmarking and market-input sensitivity. All market inputs are illustrative assumptions; no vendor or live market data is included.
 
 ## Run
@@ -9,7 +17,7 @@ python -m pip install -r requirements.txt
 python valuation.py
 ```
 
-Open `index.html` in a browser. The script regenerates the dashboard, valuation results, sensitivity matrix and zero curve as CSV files. Fixed random seeds make the experiment reproducible. The script fails if any of the five numerical checks fails.
+Open `index.html` in a browser. The script regenerates the separate `python_report.html` and the valuation results, sensitivity matrix and zero curve as CSV files; it leaves the interactive `index.html` and `dashboard.js` intact. Fixed random seeds make the experiment reproducible. The script fails if any of the five numerical checks fails.
 
 ## Instruments and methods
 
