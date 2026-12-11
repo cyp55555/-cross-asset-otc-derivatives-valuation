@@ -1,0 +1,25 @@
+{
+  "autocall_pv": 96.98993806618194,
+  "autocall_se": 0.03114927098077412,
+  "autocall_ci": [
+    96.92888549505962,
+    97.05099063730425
+  ],
+  "events": [
+    0.452435,
+    0.12848,
+    0.068355,
+    0.267065,
+    0.083665
+  ],
+  "checks": {
+    "SPX equity call": true,
+    "put-call parity": true,
+    "EURUSD call": true,
+    "5Y payer IRS": true,
+    "1Y x 5Y payer swaption": true,
+    "3Y worst-of autocall": true,
+    "autocall events sum to one": true,
+    "par curve reprices synthetic par bonds": true
+  }
+}
