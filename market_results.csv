@@ -1,0 +1,10 @@
+instrument,pv,comparator,standard_error,unit,check,difference
+SPX equity call,466.4028225492707,467.8893650540604,0.9251138958107179,USD / index unit,analytic vs MC,1.4865425047897247
+EURUSD call,0.02928837081868474,0.029354302168348174,3.8823369625831086e-05,USD / EUR,analytic vs MC,6.593134966343533e-05
+5Y payer IRS,10436.13781370709,10436.137813706988,0.0,USD / 1m,cash-flow identity,-1.0186340659856796e-10
+1Y x 5Y payer swaption,23897.235911178912,23956.810130025166,30.103892710841034,USD / 1m,analytic vs MC,59.57421884625364
+5Y CDS protection buyer,-9201.284703649988,-9307.207526111422,0.0,USD / 1m,grid diagnostic,-105.92282246143441
+5Y credit-linked note,999481.7598250192,1000723.4809303158,0.0,USD / 1m,grid diagnostic,1241.7211052966304
+1Y equity TRS (fixed financing),-5523.895146590796,,0.0,USD / 1m,closed form; no separate benchmark,
+3Y capped/floored floating note,998875.2526861755,,0.0,USD / 1m,Black-76 decomposition; no separate benchmark,
+3Y worst-of autocall,96.98993806618194,96.96496438032221,0.04420077947145948,USD / 100 par,independent seed; same model,-0.024973685859720263
