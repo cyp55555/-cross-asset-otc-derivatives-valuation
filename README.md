@@ -48,4 +48,3 @@ This regenerates `market_results.csv`, `autocall_risk.csv` and `market_controls.
 
 Three analytical/MC checks, two-seed autocall comparison (same model), IRS cash-flow identity, put-call parity, autocall event mass and repricing of synthetic par bonds. CDS/CLN grid comparison is a diagnostic, not a pass/fail test. TRS and capped/floored note have no independent comparator. See `market_controls.json`.
 
-Presentation inspired by the concise case-study format of [William Cheymol's finance portfolio](https://williamcheymol.github.io/pages/finance.html). This repository's pricing models, implementation and research layout are distinct; no third-party source code is copied.
